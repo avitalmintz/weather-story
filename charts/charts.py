@@ -70,6 +70,44 @@ def chart_explain_precip_vs_temp(df: pd.DataFrame) -> alt.Chart:
         .properties(height=320)
     )
 
+def chart_avg_precip_by_weather(df):
+    return (
+        alt.Chart(df)
+        .mark_bar()
+        .encode(
+            x=alt.X("weather:N", title="Weather Type"),
+            y=alt.Y("mean(precipitation):Q", title="Avg Precipitation (in)"),
+            color=alt.Color("weather:N", title="Weather"),
+            tooltip=[
+                alt.Tooltip("weather:N", title="Type"),
+                alt.Tooltip("mean(precipitation):Q", title="Avg Precip", format=".2f"),
+            ],
+        )
+        .properties(height=320)
+    )
+
+def chart_wind_vs_temp_interactive(df):
+    click = alt.selection_point(fields=["weather"])
+
+    scatter = (
+        alt.Chart(df)
+        .mark_circle(size=40)
+        .encode(
+            x=alt.X("wind:Q", title="Wind Speed"),
+            y=alt.Y("temp_max:Q", title="Daily Max Temp (°C)"),
+            color=alt.condition(
+                click,
+                alt.Color("weather:N", title="Weather"),
+                alt.value("lightgray"),
+            ),
+            tooltip=["date:T", "weather:N", "wind:Q", "temp_max:Q"],
+        )
+        .add_params(click)
+        .properties(height=350)
+    )
+
+    return scatter
+
 def chart_dashboard(df: pd.DataFrame) -> alt.Chart:
     weather_types = sorted(df["weather"].unique())
 

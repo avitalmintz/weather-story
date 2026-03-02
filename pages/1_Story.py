@@ -7,6 +7,7 @@ from charts.charts import (
     chart_context_seasonality,
     chart_surprise_extremes,
     chart_explain_precip_vs_temp,
+    chart_avg_precip_by_weather,
 )
 
 st.set_page_config(page_title="Story", layout="wide")
@@ -38,3 +39,8 @@ st.header("4) Precipitation vs temperature")
 st.write("We wish to test a plausible explanation: are the warmest days also the driest (or not)?")
 st.altair_chart(chart_explain_precip_vs_temp(df), use_container_width=True)
 st.caption("Takeaway: The relationship is noisy — precipitation alone does not explain extreme heat, motivating more fine-grained exploration.")
+
+st.header("5) Average precipitation by weather type")
+st.write("We already saw that precipitation doesn't clearly predict temperature. But does the type of weather day predict how much rain we get on average?")
+st.altair_chart(chart_avg_precip_by_weather(df), use_container_width=True)
+st.caption("Takeaway: Rainy days unsurprisingly have the highest average precipitation, while sunny days are the driest — confirming the weather labels align with actual measurements.")
